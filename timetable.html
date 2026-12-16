@@ -251,18 +251,27 @@
 
         .timeline-item {
             background-color: #F8F9FA;
-            border-left: 4px solid #2F80ED;
+            border-left: 4px solid #758599;
             padding: 15px 20px;
             border-radius: 0 12px 12px 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.3s ease;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border-top: 1px solid transparent;
+            border-right: 1px solid transparent;
+            border-bottom: 1px solid transparent;
         }
 
         .timeline-item:hover {
-            transform: translateX(5px) scale(1.02);
+            transform: translateX(5px) scale(1.015);
             background-color: #EEF4FC;
+            border-left-width: 8px;
+            border-left-color: #2F80ED !important;
+            border-top-color: #D3E2FB;
+            border-right-color: #D3E2FB;
+            border-bottom-color: #D3E2FB;
+            box-shadow: 0 4px 10px rgba(47, 128, 237, 0.08);
         }
 
         .subject-name {
@@ -320,6 +329,7 @@
         .aside-item:hover {
             transform: scale(1.03) translateY(-2px);
             border-color: #2F80ED;
+            background-color: #FDFCFF;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
 
@@ -344,7 +354,27 @@
             display: none;
         }
 
-       
+        #mon-radio:checked~.section-card .calendar-row label[for="mon-radio"],
+        #tue-radio:checked~.section-card .calendar-row label[for="tue-radio"],
+        #wed-radio:checked~.section-card .calendar-row label[for="wed-radio"],
+        #thu-radio:checked~.section-card .calendar-row label[for="thu-radio"],
+        #fri-radio:checked~.section-card .calendar-row label[for="fri-radio"],
+        #sat-radio:checked~.section-card .calendar-row label[for="sat-radio"],
+        #sun-radio:checked~.section-card .calendar-row label[for="sun-radio"] {
+            background-color: #2F80ED;
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        #mon-radio:checked~.section-card #mon-timeline,
+        #tue-radio:checked~.section-card #tue-timeline,
+        #wed-radio:checked~.section-card #wed-timeline,
+        #thu-radio:checked~.section-card #thu-timeline,
+        #fri-radio:checked~.section-card #fri-timeline,
+        #sat-radio:checked~.section-card #sat-timeline,
+        #sun-radio:checked~.section-card #sun-timeline {
+            display: flex;
+        }
     </style>
 </head>
 
@@ -432,51 +462,79 @@
                 </div>
 
                 <div class="timeline-container" id="mon-timeline">
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="border-left-color: #2F80ED;">
                         <div>
                             <p class="subject-name">Computational Mathematics</p>
                             <p class="subject-time">10:00 - 11:30</p>
                         </div>
                         <span class="badge">Applied Math</span>
                     </div>
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="border-left-color: #2F80ED;">
                         <div>
                             <p class="subject-name">Algorithms & Logic Building</p>
                             <p class="subject-time">13:00 - 14:30</p>
                         </div>
                         <span class="badge">Computer Science</span>
                     </div>
+                    <div class="timeline-item" style="border-left-color: #27AE60;">
+                        <div>
+                            <p class="subject-name">Environmental Science & Lab</p>
+                            <p class="subject-time">15:00 - 16:30</p>
+                        </div>
+                        <span class="badge" style="background-color: #E2FCE5; color: #27AE60;">Biology</span>
+                    </div>
                 </div>
 
                 <div class="timeline-container" id="tue-timeline">
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="border-left-color: #27AE60;">
                         <div>
                             <p class="subject-name">Levels of Organization of Living Things</p>
                             <p class="subject-time">09:00 - 10:30</p>
                         </div>
                         <span class="badge" style="background-color: #E2FCE5; color: #27AE60;">Biology</span>
                     </div>
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="border-left-color: #2F80ED;">
                         <div>
-                            <p class="subject-name">C Programming Basics Lab</p>
+                            <p class="subject-name">C Programming Basics Lab (Batch A1)</p>
                             <p class="subject-time">11:00 - 13:00</p>
                         </div>
                         <span class="badge">Computer Science</span>
                     </div>
+                    <div class="timeline-item" style="border-left-color: #2F80ED;">
+                        <div>
+                            <p class="subject-name">Discrete Mathematical Structures</p>
+                            <p class="subject-time">14:00 - 15:30</p>
+                        </div>
+                        <span class="badge">Applied Math</span>
+                    </div>
                 </div>
 
                 <div class="timeline-container" id="wed-timeline">
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="border-left-color: #27AE60;">
                         <div>
                             <p class="subject-name">Ecology and Environment Science</p>
-                            <p class="subject-time">14:00 - 15:30</p>
+                            <p class="subject-time">10:00 - 11:30</p>
                         </div>
                         <span class="badge" style="background-color: #E2FCE5; color: #27AE60;">Biology</span>
+                    </div>
+                    <div class="timeline-item" style="border-left-color: #2F80ED;">
+                        <div>
+                            <p class="subject-name">Computer System Architecture</p>
+                            <p class="subject-time">12:30 - 13:30</p>
+                        </div>
+                        <span class="badge">Computer Science</span>
+                    </div>
+                    <div class="timeline-item" style="border-left-color: #2F80ED;">
+                        <div>
+                            <p class="subject-name">Mathematical Foundations Seminar</p>
+                            <p class="subject-time">14:00 - 15:30</p>
+                        </div>
+                        <span class="badge">Applied Math</span>
                     </div>
                 </div>
 
                 <div class="timeline-container" id="thu-timeline">
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="border-left-color: #2F80ED;">
                         <div>
                             <p class="subject-name">Algorithms & Logic Building</p>
                             <p class="subject-time">08:00 - 09:00</p>
@@ -490,35 +548,77 @@
                         </div>
                         <span class="badge" style="background-color: #E2FCE5; color: #27AE60;">Biology</span>
                     </div>
+                    <div class="timeline-item" style="border-left-color: #F2994A;">
+                        <div>
+                            <p class="subject-name">Basic Communication Skills Session</p>
+                            <p class="subject-time">11:00 - 12:30</p>
+                        </div>
+                        <span class="badge" style="background-color: #FEF9EB; color: #F2994A;">Humanities</span>
+                    </div>
+                    <div class="timeline-item" style="border-left-color: #2F80ED;">
+                        <div>
+                            <p class="subject-name">Web UI Foundations & Layouts</p>
+                            <p class="subject-time">14:00 - 15:30</p>
+                        </div>
+                        <span class="badge">Computer Science</span>
+                    </div>
                 </div>
 
                 <div class="timeline-container" id="fri-timeline">
-                    <div class="timeline-item">
+                    <div class="timeline-item" style="border-left-color: #2F80ED;">
                         <div>
                             <p class="subject-name">Problem Solving with C Programming</p>
                             <p class="subject-time">10:00 - 12:00</p>
                         </div>
                         <span class="badge">Computer Science</span>
                     </div>
+                    <div class="timeline-item" style="border-left-color: #27AE60;">
+                        <div>
+                            <p class="subject-name">Biological Classification & Cytology Lab</p>
+                            <p class="subject-time">13:00 - 15:00</p>
+                        </div>
+                        <span class="badge" style="background-color: #E2FCE5; color: #27AE60;">Biology</span>
+                    </div>
+                    <div class="timeline-item" style="border-left-color: #758599;">
+                        <div>
+                            <p class="subject-name">Mentorship & Career Counseling Hour</p>
+                            <p class="subject-time">15:30 - 16:30</p>
+                        </div>
+                        <span class="badge" style="background-color: #F0F4FA; color: #666666;">General</span>
+                    </div>
                 </div>
 
                 <div class="timeline-container" id="sat-timeline">
-                    <div class="timeline-item" style="border-left-color: #E2C9FC;">
+                    <div class="timeline-item" style="border-left-color: #9B51E0;">
                         <div>
-                            <p class="subject-name">Self Study & Revision Block</p>
+                            <p class="subject-name">Self Study & Pattern Logic Revision Block</p>
                             <p class="subject-time">10:00 - 13:00</p>
+                        </div>
+                        <span class="badge" style="background-color: #F6EDFC; color: #9B51E0;">Revision</span>
+                    </div>
+                    <div class="timeline-item" style="border-left-color: #9B51E0;">
+                        <div>
+                            <p class="subject-name">Doubt Clearing & Frontend Lab Session</p>
+                            <p class="subject-time">14:00 - 16:00</p>
                         </div>
                         <span class="badge" style="background-color: #F6EDFC; color: #9B51E0;">Revision</span>
                     </div>
                 </div>
 
                 <div class="timeline-container" id="sun-timeline">
-                    <div class="timeline-item" style="border-left-color: #F2C94C;">
+                    <div class="timeline-item" style="border-left-color: #FF5A5F;">
                         <div>
                             <p class="subject-name">Weekly Off Day</p>
                             <p class="subject-time">All Day</p>
                         </div>
-                        <span class="badge" style="background-color: #FEF9EB; color: #F2994A;">Rest</span>
+                        <span class="badge" style="background-color: #FFEBEB; color: #FF5A5F;">Rest</span>
+                    </div>
+                    <div class="timeline-item" style="border-left-color: #FF5A5F;">
+                        <div>
+                            <p class="subject-name">Preparation Block for Upcoming Assessments</p>
+                            <p class="subject-time">16:00 - 18:00</p>
+                        </div>
+                        <span class="badge" style="background-color: #FFEBEB; color: #FF5A5F;">Rest</span>
                     </div>
                 </div>
             </div>
@@ -536,6 +636,11 @@
                             <span class="aside-tag" style="color: #2F80ED;">CLASS UPDATE</span>
                             <p class="aside-title">Room Change: Bio Lecture</p>
                             <p class="aside-meta">Prof. Verma's Biology module tomorrow shifted to Seminar Block B.</p>
+                        </div>
+                        <div class="aside-item">
+                            <span class="aside-tag" style="color: #27AE60;">SUBMISSION DUE</span>
+                            <p class="aside-title">Pattern Logic C Source Code</p>
+                            <p class="aside-meta">Submit your nested loop assignment before Friday evening.</p>
                         </div>
                     </div>
                 </div>
