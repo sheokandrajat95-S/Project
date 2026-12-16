@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Productivity Hub - Timetable</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #E2ECFC;
+            display: flex;
+            min-height: 100vh;
+            color: #333333;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2F80ED;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #666666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background-color: #2F80ED;
+            color: #FFFFFF;
+        }
+
+        .nav-item:hover {
+            transform: scale(1.08) rotate(2deg);
+            background-color: #F0F4FA;
+            color: #2F80ED;
+            box-shadow: 0 4px 10px rgba(47, 128, 237, 0.15);
+        }
+
+        .nav-item.active:hover {
+            background-color: #1B66D1;
+            color: #FFFFFF;
+        }
+
+        .sidebar-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-top: 1px solid #EEEEEE;
+            padding-top: 20px;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            width: 300px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            border: 1px solid #D0D0D0;
+            background-color: #FFFFFF;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .username {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .handle {
+            color: #888888;
+            font-size: 12px;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #A0C4FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #FFFFFF;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #2F80ED, #0056C6);
+            color: #FFFFFF;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(47, 128, 237, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .welcome-card:hover {
+            transform: scale(1.01) translateY(-2px);
+        }
+
+        .welcome-card h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-card p {
+            font-size: 15px;
+            opacity: 0.9;
+            max-width: 60%;
+        }
+
+        .mascot-placeholder {
+            position: absolute;
+            right: 40px;
+            bottom: 10px;
+            font-size: 70px;
+            transition: transform 0.5s ease;
+        }
+
+        .welcome-card:hover .mascot-placeholder {
+            transform: scale(1.2) rotate(-15deg);
+        }
+
+        .split-section {
+            display: flex;
+            gap: 20px;
+        }
+
+        .split-section * {
+            box-sizing: border-box;
+        }
+
+        .split-section> :nth-child(1) {
+            width: 65%;
+        }
+
+        .split-section> :nth-child(2) {
+            width: 35%;
+        }
+
+        .section-card {
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .calendar-row {
+            display: flex;
+            gap: 5px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-row * {
+            box-sizing: border-box;
+        }
+
+        .calendar-row>* {
+            flex: 1;
+        }
+
+        .cal-day-label {
+            padding: 8px 4px;
+            border-radius: 10px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            background-color: #F8F9FA;
+            display: block;
+        }
+
+        .cal-day-label:hover {
+            background-color: #F0F4FA;
+            color: #2F80ED;
+        }
+
+        .timeline-container {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .timeline-item {
+            background-color: #F8F9FA;
+            border-left: 4px solid #2F80ED;
+            padding: 15px 20px;
+            border-radius: 0 12px 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px) scale(1.02);
+            background-color: #EEF4FC;
+        }
+
+        .subject-name {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .subject-time {
+            font-size: 12px;
+            color: #888888;
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background-color: #E2ECFC;
+            color: #2F80ED;
+            font-weight: bold;
+        }
+
+        .timetable-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .aside-header {
+            font-weight: bold;
+            font-size: 14px;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 5px;
+        }
+
+        .aside-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .aside-item {
+            background-color: #FAFAFA;
+            border: 1px solid #EEEEEE;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .aside-item:hover {
+            transform: scale(1.03) translateY(-2px);
+            border-color: #2F80ED;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .aside-tag {
+            align-self: flex-start;
+            font-size: 10px;
+            font-weight: bold;
+            color: #FF5A5F;
+        }
+
+        .aside-title {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .aside-meta {
+            font-size: 11px;
+            color: #888888;
+        }
+
+        .day-radio {
+            display: none;
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div>
+            <div class="logo">
+                <span>📘</span> HI THERE
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" target="_self" class="nav-item"> Home</a></li>
+                <li><a href="lessons.html" target="_self" class="nav-item"> Lessons</a></li>
+                <li><a href="timetable.html" target="_self" class="nav-item active"> Timetable</a></li>
+                <li><a href="homework.html" target="_self" class="nav-item"> Homework</a></li>
+                <li><a href="messages.html" target="_self" class="nav-item"> Messages</a></li>
+                <li><a href="assessments.html" target="_self" class="nav-item"> Assessments</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="support.html" target="_self" class="nav-item"> Support</a>
+            <a href="settings.html" target="_self" class="nav-item"> Settings</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+
+        <div class="top-bar">
+            <input type="text" class="search-bar" placeholder="🔍 Search courses, tasks...">
+            <div class="profile-section">
+                <div class="user-info">
+                    <p class="username">Chitkara</p>
+                    <p class="handle">@Chitkara</p>
+                </div>
+                <div class="profile-pic">ABC</div>
+            </div>
+        </div>
+
+        <div class="welcome-card">
+            <h1>Class Timetable 📅</h1>
+            <p>Plan your week, view complete lecture listings, and monitor class hours dynamically.</p>
+            <div class="mascot-placeholder">👾</div>
+        </div>
+
+        <input type="radio" name="timetable-day" id="mon-radio" class="day-radio">
+        <input type="radio" name="timetable-day" id="tue-radio" class="day-radio">
+        <input type="radio" name="timetable-day" id="wed-radio" class="day-radio">
+        <input type="radio" name="timetable-day" id="thu-radio" class="day-radio" checked>
+        <input type="radio" name="timetable-day" id="fri-radio" class="day-radio">
+        <input type="radio" name="timetable-day" id="sat-radio" class="day-radio">
+        <input type="radio" name="timetable-day" id="sun-radio" class="day-radio">
+
+        <div class="split-section">
+
+            <div class="section-card">
+                <div class="section-header">
+                    <span>📅 Schedule Weekly View</span>
+                    <span style="font-size: 13px; color: #888888;">March 2024</span>
+                </div>
+
+                <div class="calendar-row">
+                    <div>
+                        <label for="mon-radio" class="cal-day-label">Mon<br>25</label>
+                    </div>
+                    <div>
+                        <label for="tue-radio" class="cal-day-label">Tue<br>26</label>
+                    </div>
+                    <div>
+                        <label for="wed-radio" class="cal-day-label">Wed<br>27</label>
+                    </div>
+                    <div>
+                        <label for="thu-radio" class="cal-day-label">Thu<br>28</label>
+                    </div>
+                    <div>
+                        <label for="fri-radio" class="cal-day-label">Fri<br>29</label>
+                    </div>
+                    <div>
+                        <label for="sat-radio" class="cal-day-label">Sat<br>30</label>
+                    </div>
+                    <div>
+                        <label for="sun-radio" class="cal-day-label">Sun<br>31</label>
+                    </div>
+                </div>
+
+                <div class="timeline-container" id="mon-timeline">
+                    <div class="timeline-item">
+                        <div>
+                            <p class="subject-name">Computational Mathematics</p>
+                            <p class="subject-time">10:00 - 11:30</p>
+                        </div>
+                        <span class="badge">Applied Math</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div>
+                            <p class="subject-name">Algorithms & Logic Building</p>
+                            <p class="subject-time">13:00 - 14:30</p>
+                        </div>
+                        <span class="badge">Computer Science</span>
+                    </div>
+                </div>
+
+                <div class="timeline-container" id="tue-timeline">
+                    <div class="timeline-item">
+                        <div>
+                            <p class="subject-name">Levels of Organization of Living Things</p>
+                            <p class="subject-time">09:00 - 10:30</p>
+                        </div>
+                        <span class="badge" style="background-color: #E2FCE5; color: #27AE60;">Biology</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div>
+                            <p class="subject-name">C Programming Basics Lab</p>
+                            <p class="subject-time">11:00 - 13:00</p>
+                        </div>
+                        <span class="badge">Computer Science</span>
+                    </div>
+                </div>
+
+                <div class="timeline-container" id="wed-timeline">
+                    <div class="timeline-item">
+                        <div>
+                            <p class="subject-name">Ecology and Environment Science</p>
+                            <p class="subject-time">14:00 - 15:30</p>
+                        </div>
+                        <span class="badge" style="background-color: #E2FCE5; color: #27AE60;">Biology</span>
+                    </div>
+                </div>
+
+                <div class="timeline-container" id="thu-timeline">
+                    <div class="timeline-item">
+                        <div>
+                            <p class="subject-name">Algorithms & Logic Building</p>
+                            <p class="subject-time">08:00 - 09:00</p>
+                        </div>
+                        <span class="badge">Computer Science</span>
+                    </div>
+                    <div class="timeline-item" style="border-left-color: #27AE60;">
+                        <div>
+                            <p class="subject-name">Levels of Organization of Living Things</p>
+                            <p class="subject-time">09:00 - 10:00</p>
+                        </div>
+                        <span class="badge" style="background-color: #E2FCE5; color: #27AE60;">Biology</span>
+                    </div>
+                </div>
+
+                <div class="timeline-container" id="fri-timeline">
+                    <div class="timeline-item">
+                        <div>
+                            <p class="subject-name">Problem Solving with C Programming</p>
+                            <p class="subject-time">10:00 - 12:00</p>
+                        </div>
+                        <span class="badge">Computer Science</span>
+                    </div>
+                </div>
+
+                <div class="timeline-container" id="sat-timeline">
+                    <div class="timeline-item" style="border-left-color: #E2C9FC;">
+                        <div>
+                            <p class="subject-name">Self Study & Revision Block</p>
+                            <p class="subject-time">10:00 - 13:00</p>
+                        </div>
+                        <span class="badge" style="background-color: #F6EDFC; color: #9B51E0;">Revision</span>
+                    </div>
+                </div>
+
+                <div class="timeline-container" id="sun-timeline">
+                    <div class="timeline-item" style="border-left-color: #F2C94C;">
+                        <div>
+                            <p class="subject-name">Weekly Off Day</p>
+                            <p class="subject-time">All Day</p>
+                        </div>
+                        <span class="badge" style="background-color: #FEF9EB; color: #F2994A;">Rest</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timetable-aside">
+                <div class="section-card">
+                    <p class="aside-header">Session Warnings</p>
+                    <div class="aside-list">
+                        <div class="aside-item">
+                            <span class="aside-tag">ATTENDANCE CHECK</span>
+                            <p class="aside-title">CS Lab Threshold Limit</p>
+                            <p class="aside-meta">Maintain minimum 75% attendance to unlock Assessment #5 access.</p>
+                        </div>
+                        <div class="aside-item">
+                            <span class="aside-tag" style="color: #2F80ED;">CLASS UPDATE</span>
+                            <p class="aside-title">Room Change: Bio Lecture</p>
+                            <p class="aside-meta">Prof. Verma's Biology module tomorrow shifted to Seminar Block B.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
